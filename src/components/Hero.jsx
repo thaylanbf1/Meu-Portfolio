@@ -8,7 +8,7 @@ const Hero = () => {
             <div className='mb-6 inline-block'>
                 <div className="w-32 h-32 rounded-full bg-linear-to-r from-purple-700 to-blue-400 p-1 mx-auto animate-pulse">
                 <div className='w-full h-full rounded-full overflow-hidden bg-slate-300 flex items-center justify-center'>
-                    <img src={thayImg} alt="" srcset=""  className="w-full h-full object-cover"/>
+                    <img src={thayImg} alt="Foto de Thaylan" className="w-full h-full object-cover"/>
                 </div>
             </div>
         </div>

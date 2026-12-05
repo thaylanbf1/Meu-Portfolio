@@ -1,67 +1,53 @@
 import { useState, useEffect } from 'react'
 
-const CACHE_TTL = 60 * 60 * 1000 // 1h, evita estourar o limite de 60 req/h sem token
+// Os repositórios são gerados no build (scripts/fetch-repos.mjs) em public/repos.json.
+// A promise fica no módulo para que todas as seções compartilhem uma única requisição.
+let reposPromise = null
 
-const readCache = (key) => {
-  try {
-    const cached = JSON.parse(sessionStorage.getItem(key))
-    if (cached && Date.now() - cached.time < CACHE_TTL) return cached.data
-  } catch {
-    // cache inválido ou indisponível: segue para o fetch
+const loadRepos = () => {
+  if (!reposPromise) {
+    reposPromise = fetch(`${import.meta.env.BASE_URL}repos.json`)
+      .then((response) => {
+        if (!response.ok) throw new Error(`Erro ${response.status}: ${response.statusText}`)
+        return response.json()
+      })
+      .then((data) => data.repos ?? [])
+      .catch((err) => {
+        reposPromise = null // permite nova tentativa depois
+        throw err
+      })
   }
-  return null
+  return reposPromise
 }
 
-const useGithubRepos = (username) => {
+const useGithubRepos = () => {
   const [repos, setRepos] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    const cacheKey = `github-repos:${username}`
-    const controller = new AbortController()
+    let active = true
 
-    const fetchRepos = async () => {
-      const cached = readCache(cacheKey)
-      if (cached) {
-        setRepos(cached)
-        setError(null)
-        setLoading(false)
-        return
-      }
-
-      try {
-        setLoading(true)
-        const url = `https://api.github.com/users/${username}/repos?per_page=100&sort=updated`
-        const response = await fetch(url, { signal: controller.signal })
-
-        if (!response.ok) {
-          throw new Error(`Erro ${response.status}: ${response.statusText}`)
-        }
-
-        const data = (await response.json()).filter((repo) => !repo.fork && !repo.archived)
-
-        try {
-          sessionStorage.setItem(cacheKey, JSON.stringify({ time: Date.now(), data }))
-        } catch {
-          // storage cheio ou bloqueado: ignora
-        }
-
+    loadRepos()
+      .then((data) => {
+        if (!active) return
         setRepos(data)
         setError(null)
-      } catch (err) {
-        if (err.name === 'AbortError') return
-        setError(err.message)
+      })
+      .catch((err) => {
+        if (!active) return
         setRepos([])
-        console.error('Erro ao buscar repositórios do GitHub:', err)
-      } finally {
-        if (!controller.signal.aborted) setLoading(false)
-      }
-    }
+        setError(err.message)
+        console.error('Erro ao carregar repositórios:', err)
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
 
-    fetchRepos()
-    return () => controller.abort()
-  }, [username])
+    return () => {
+      active = false
+    }
+  }, [])
 
   return { repos, loading, error }
 }

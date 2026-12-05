@@ -74,7 +74,7 @@ const ProjectSection = ({username = 'thaylanbf1'}) => {
             <p className="text-red-300 font-semibold mb-2">Erro ao carregar projetos</p>
             <p className="text-red-200 text-sm">{error}</p>
             <p className="text-slate-400 text-xs mt-4">
-              Verifique se o nome de usuário "{username}" está correto
+              Tente recarregar a página mais tarde
             </p>
           </div>
         </div>
