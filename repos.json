@@ -1,0 +1,335 @@
+{
+  "generatedAt": "2026-12-05T22:35:56.114Z",
+  "repos": [
+    {
+      "id": 1469293651,
+      "name": "thaylanbf1",
+      "description": null,
+      "html_url": "https://github.com/thaylanbf1/thaylanbf1",
+      "language": null,
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-11-23T21:01:24Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 1363255309,
+      "name": "EcoTech",
+      "description": null,
+      "html_url": "https://github.com/thaylanbf1/EcoTech",
+      "language": "TypeScript",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 4,
+      "pushed_at": "2026-11-12T00:11:45Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 1114438722,
+      "name": "Meu-Portfolio",
+      "description": null,
+      "html_url": "https://github.com/thaylanbf1/Meu-Portfolio",
+      "language": "JavaScript",
+      "topics": [],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "pushed_at": "2026-12-05T22:33:56Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 1168930010,
+      "name": "Apoio-Delas",
+      "description": null,
+      "html_url": "https://github.com/thaylanbf1/Apoio-Delas",
+      "language": "TypeScript",
+      "topics": [],
+      "stargazers_count": 1,
+      "forks_count": 3,
+      "pushed_at": "2026-09-16T17:45:07Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 1090615806,
+      "name": "Sistema-Horario",
+      "description": "Projeto em andamento para a  disciplina de Programação Orientada a Objetos",
+      "html_url": "https://github.com/thaylanbf1/Sistema-Horario",
+      "language": "JavaScript",
+      "topics": [],
+      "stargazers_count": 1,
+      "forks_count": 5,
+      "pushed_at": "2026-04-10T14:12:50Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 1197800859,
+      "name": "Search-Devs",
+      "description": null,
+      "html_url": "https://github.com/thaylanbf1/Search-Devs",
+      "language": "TypeScript",
+      "topics": [],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "pushed_at": "2026-04-01T23:35:10Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 1192065067,
+      "name": "hoster-web",
+      "description": null,
+      "html_url": "https://github.com/thaylanbf1/hoster-web",
+      "language": "TypeScript",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-11-30T12:11:09Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 1019507765,
+      "name": "Gerador-de-QRCode",
+      "description": "Aplicação web simples para gerar QR Codes personalizados a partir de qualquer texto ou link.",
+      "html_url": "https://github.com/thaylanbf1/Gerador-de-QRCode",
+      "language": "JavaScript",
+      "topics": [],
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "pushed_at": "2026-03-13T22:22:51Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 1077895082,
+      "name": "Vozes-da-Diversidade",
+      "description": "Projeto de Extensão em andamento",
+      "html_url": "https://github.com/thaylanbf1/Vozes-da-Diversidade",
+      "language": "JavaScript",
+      "topics": [],
+      "stargazers_count": 1,
+      "forks_count": 2,
+      "pushed_at": "2025-11-29T21:24:42Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 1056289388,
+      "name": "FireLink-Project",
+      "description": null,
+      "html_url": "https://github.com/thaylanbf1/FireLink-Project",
+      "language": "JavaScript",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-01-10T14:54:22Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 1113957984,
+      "name": "Analise-e-Projeto-de-Algoritmos",
+      "description": null,
+      "html_url": "https://github.com/thaylanbf1/Analise-e-Projeto-de-Algoritmos",
+      "language": "Python",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2025-12-10T17:52:59Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 1047600871,
+      "name": "EDN07",
+      "description": null,
+      "html_url": "https://github.com/thaylanbf1/EDN07",
+      "language": "Python",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2025-08-30T19:31:14Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 1047067504,
+      "name": "EDN06",
+      "description": null,
+      "html_url": "https://github.com/thaylanbf1/EDN06",
+      "language": "Python",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2025-08-29T17:27:32Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 1047066927,
+      "name": "EDN05",
+      "description": null,
+      "html_url": "https://github.com/thaylanbf1/EDN05",
+      "language": "Python",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2025-08-29T17:26:22Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 1047065764,
+      "name": "EDN04",
+      "description": null,
+      "html_url": "https://github.com/thaylanbf1/EDN04",
+      "language": "Python",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2025-08-29T17:24:06Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 1044579229,
+      "name": "EDN03",
+      "description": null,
+      "html_url": "https://github.com/thaylanbf1/EDN03",
+      "language": "Python",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2025-08-25T22:51:59Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 1042974207,
+      "name": "EDN02",
+      "description": null,
+      "html_url": "https://github.com/thaylanbf1/EDN02",
+      "language": "Python",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2025-08-22T22:34:41Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 1042384860,
+      "name": "EDN01",
+      "description": null,
+      "html_url": "https://github.com/thaylanbf1/EDN01",
+      "language": "Python",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2025-08-22T00:09:57Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 1000526807,
+      "name": "Projeto-Web-2-Avalia-o",
+      "description": "Projeto desenvolvido para avaliação da disciplina de Programação Web II com foco em CRUD e autenticação.",
+      "html_url": "https://github.com/thaylanbf1/Projeto-Web-2-Avalia-o",
+      "language": "PHP",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2025-08-18T00:15:20Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 987332717,
+      "name": "iPhone13-clone",
+      "description": "Página clone do iPhone 13 feita com HTML, CSS e JavaScript, inspirada no site oficial da Apple.",
+      "html_url": "https://github.com/thaylanbf1/iPhone13-clone",
+      "language": "CSS",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2025-05-20T23:37:34Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 1007064470,
+      "name": "dark-instagram",
+      "description": null,
+      "html_url": "https://github.com/thaylanbf1/dark-instagram",
+      "language": "CSS",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2025-06-23T12:18:12Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
+    {
+      "id": 946267558,
+      "name": "Pokemon",
+      "description": null,
+      "html_url": "https://github.com/thaylanbf1/Pokemon",
+      "language": "HTML",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2025-03-10T21:57:16Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    }
+  ]
+}
