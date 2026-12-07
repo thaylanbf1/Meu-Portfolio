@@ -1,78 +1,73 @@
+import { useState } from "react"
 import { ExternalLink, Star, GitFork } from "lucide-react"
 
+const formatNumber = (num) => {
+  if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M'
+  if (num >= 1000) return (num / 1000).toFixed(1) + 'K'
+  return num
+}
+
+const chipClass = "px-3.5 py-1.5 text-xs font-semibold rounded-full bg-violet/20 border border-purple/50"
+
 const ProjectCard = ({project}) => {
-  const formatNumber = (num) => {
-    if(num>=1000000) return (num/1000000).toFixed(1) + 'M'
-    if(num>=1000) return (num/1000).toFixed(1) + 'K'
-    return num
-  }
+  const [imageFailed, setImageFailed] = useState(false)
+  const tags = [project.language, ...(project.topics ?? [])].filter(Boolean).slice(0, 4)
+  const previewUrl = `https://opengraph.githubassets.com/1/${project.owner?.login}/${project.name}`
+
   return (
-      <div className="group relative rounded-lg overflow-hidden bg-linear-to-br from-slate-800 to-slate-900 border border-slate-700 hover:border-cyan-400/50 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-400/20 hover:-translate-y-1">
-      {/* Imagem do repositório
-      {project.owner?.avatar_url && (
-        <div className="aspect-video overflow-hidden bg-slate-950/50">
-          <img 
-            src={project.owner.avatar_url} 
-            alt={project.name}
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300 opacity-50 group-hover:opacity-70"
+    <article className="flex flex-col h-full p-5 rounded-2xl bg-violet/10 border border-purple/30 hover:border-purple/60 hover:-translate-y-1 transition-all duration-300">
+      {/* Captura de tela (preview do GitHub) */}
+      <div className="aspect-video mb-5 rounded-xl overflow-hidden bg-violet/25 flex items-center justify-center">
+        {imageFailed ? (
+          <span className="text-sm text-white/70 px-4 text-center">{project.name}</span>
+        ) : (
+          <img
+            src={previewUrl}
+            alt={`Prévia do repositório ${project.name}`}
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+            className="w-full h-full object-cover"
           />
-        </div>
-      )}
-       */}
-      <div className="p-6 flex flex-col h-full">
-        {/* Header com nome e owner */}
-        <div className="mb-3">
-          <p className="text-xs text-cyan-400 font-semibold uppercase tracking-wider mb-1">
-            {project.owner?.login}
-          </p>
-          <h3 className="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors line-clamp-2">
-            {project.name}
-          </h3>
-        </div>
-
-        {/* Descrição */}
-        <p className="text-sm text-slate-400 mb-4 line-clamp-2 grow">
-          {project.description || "Sem descrição disponível"}
-        </p>
-
-        {/* Linguagem principal */}
-        {project.language && (
-          <div className="mb-4">
-            <span className="inline-flex items-center gap-2 text-xs px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded-full border border-cyan-500/30">
-              <div className="w-2 h-2 rounded-full bg-cyan-400" />
-              {project.language}
-            </span>
-          </div>
         )}
-
-        {/* Stats: Stars e Forks */}
-        <div className="flex gap-4 mb-4 pt-3 border-t border-slate-700">
-          <div className="flex items-center gap-1.5">
-            <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-            <span className="text-sm font-semibold text-slate-200">
-              {formatNumber(project.stargazers_count)}
-            </span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <GitFork className="w-4 h-4 text-cyan-400" />
-            <span className="text-sm font-semibold text-slate-200">
-              {formatNumber(project.forks_count)}
-            </span>
-          </div>
-        </div>
-
-        {/* Link externo */}
-        <a 
-          href={project.html_url} 
-          target="_blank" 
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 transition-colors font-semibold text-sm group/link"
-        >
-          Ver no GitHub 
-          <ExternalLink className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
-        </a>
       </div>
-    </div>
+
+      <h3 className="text-xl font-semibold mb-2 line-clamp-2">{project.name}</h3>
+
+      <p className="text-white/70 line-clamp-2 mb-4 grow">
+        {project.description || "Sem descrição disponível"}
+      </p>
+
+      {tags.length > 0 && (
+        <ul className="flex flex-wrap gap-2 mb-4">
+          {tags.map((tag) => (
+            <li key={tag} className={chipClass}>{tag}</li>
+          ))}
+        </ul>
+      )}
+
+      <div className="flex items-center justify-between gap-4">
+        <a
+          href={project.html_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold bg-linear-to-r from-violet to-blue hover:scale-105 transition-transform"
+        >
+          Ver no GitHub
+          <ExternalLink className="w-4 h-4" />
+        </a>
+
+        <div className="flex gap-4 text-sm text-white/60">
+          <span className="inline-flex items-center gap-1.5" title="Estrelas">
+            <Star className="w-4 h-4" />
+            {formatNumber(project.stargazers_count)}
+          </span>
+          <span className="inline-flex items-center gap-1.5" title="Forks">
+            <GitFork className="w-4 h-4" />
+            {formatNumber(project.forks_count)}
+          </span>
+        </div>
+      </div>
+    </article>
   )
 }
 

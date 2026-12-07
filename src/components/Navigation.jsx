@@ -2,21 +2,28 @@ import { useState } from 'react'
 import {X, Menu} from 'lucide-react'
 
 const Navigation = ({activeSection, scrollToSection}) => {
-    const [isMenuOpen, setIsMebuOpen] = useState(false)
-    const menuItens = ['home', 'sobre', 'projetos', 'skills', 'contato']
+    const [isMenuOpen, setIsMenuOpen] = useState(false)
+    const menuItens = [
+        { id: 'home', label: 'Home' },
+        { id: 'sobre', label: 'Sobre' },
+        { id: 'trajetoria', label: 'Trajetória' },
+        { id: 'projetos', label: 'Projetos' },
+        { id: 'skills', label: 'Skills' },
+        { id: 'contato', label: 'Contato' },
+    ]
   return (
-    <nav className='fixed top-0 w-full z-50 backdrop-blur-md bg-[#210d38] border-b border-slate-600'>
-        <div className='max-w 7xl mx-auto px-6 py-4'>
+    <nav className='fixed top-0 w-full z-50 backdrop-blur-md bg-purple-dark/90'>
+        <div className='max-w-7xl mx-auto px-6 md:px-16 py-5'>
             <div className='flex justify-between items-center'>
-                <h1 className='text-2xl font-bold bg-linear-to-r from-purple-700 to-blue-400 bg-clip-text text-transparent'>Thaylan.dev</h1>
+                <h1 className='text-2xl font-bold text-purple-brigth'>Thaylan.dev</h1>
 
                 <div className='hidden md:flex gap-8'>
                     {menuItens.map((item) => (
-                        <button key={item} onClick={() => scrollToSection(item)} className={`capitalize hover:text-purple-400 transition-colors ${activeSection == item ? 'text-purple-500' : ''}`}>{item}</button>
+                        <button key={item.id} onClick={() => scrollToSection(item.id)} className={`font-medium hover:text-purple transition-colors ${activeSection === item.id ? 'text-purple' : 'text-white'}`}>{item.label}</button>
                     ))}
                 </div>
 
-                <button className='md:hidden' onClick={() => setIsMebuOpen(!isMenuOpen)}>
+                <button className='md:hidden' aria-label='Abrir menu' onClick={() => setIsMenuOpen(!isMenuOpen)}>
                     {isMenuOpen ? <X /> : <Menu /> }
                 </button>
             </div>
@@ -24,8 +31,9 @@ const Navigation = ({activeSection, scrollToSection}) => {
             {isMenuOpen && (
                 <div className='md:hidden mt-4 pb-4 flex flex-col gap-4'>
                     {menuItens.map((item) => (
-                        <button key={item} onClick={() => {scrollToSection(item); setIsMebuOpen(false);} }className='capitalize text-left hover:text-purple-400 trasition-collors'>
-                            {item} </button>
+                        <button key={item.id} onClick={() => {scrollToSection(item.id); setIsMenuOpen(false);}} className={`text-left hover:text-purple transition-colors ${activeSection === item.id ? 'text-purple' : 'text-white'}`}>
+                            {item.label}
+                        </button>
                     ))}
                 </div>
             )}

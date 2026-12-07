@@ -1,50 +1,75 @@
-import {Github, Linkedin, Mail, Users, ChevronDown} from 'lucide-react'
+import { Github, Linkedin, Mail, Download } from 'lucide-react'
 import thayImg from '../assets/thay.jpg'
+import curriculo from '../assets/CV_ThaylanFonseca.pdf'
+
+const socialLinks = [
+  { href: 'https://github.com/thaylanbf1', label: 'GitHub', icon: <Github className='w-6 h-6' /> },
+  { href: 'https://www.linkedin.com/in/thaylanbf1', label: 'LinkedIn', icon: <Linkedin className='w-6 h-6' /> },
+  { href: 'mailto:thaylanfonseca12@gmail.com', label: 'E-mail', icon: <Mail className='w-6 h-6' /> },
+]
 
 const Hero = () => {
   return (
-    <section id='home' className='min-h-screen flex items-center justify-center relative px-6'>
-        <div className='max-w-4xl mx-auto text-center relative z-10'>
-            <div className='mb-6 inline-block'>
-                <div className="w-32 h-32 rounded-full bg-linear-to-r from-purple-700 to-blue-400 p-1 mx-auto animate-pulse">
-                <div className='w-full h-full rounded-full overflow-hidden bg-slate-300 flex items-center justify-center'>
-                    <img src={thayImg} alt="Foto de Thaylan" className="w-full h-full object-cover"/>
-                </div>
-            </div>
+    <section id='home' className='min-h-screen relative flex items-center overflow-hidden pt-28 pb-16 md:py-0'>
+      {/* Curva em gradiente com a foto (desktop) */}
+      <div
+        aria-hidden='true'
+        className='hidden md:flex absolute inset-y-0 -left-[8%] w-[42%] rounded-r-[50%] bg-linear-to-r from-violet to-blue items-center justify-center pl-[8%]'
+      >
+        <div className='w-56 h-56 lg:w-72 lg:h-72 rounded-full overflow-hidden ring-8 ring-white/15 shadow-2xl'>
+          <img src={thayImg} alt='' className='w-full h-full object-cover' />
+        </div>
+      </div>
+
+      <div className='relative z-10 w-full px-6 md:pl-[43%] md:pr-16'>
+        {/* Foto (mobile) */}
+        <div className='md:hidden mb-8 w-32 h-32 rounded-full bg-linear-to-r from-violet to-blue p-1'>
+          <img src={thayImg} alt='Foto de Thaylan Fonseca' className='w-full h-full rounded-full object-cover' />
         </div>
 
-        <h1 className='text-6xl md:text-8xl font-bold mb-6 animate-fade-in'>
-            Olá, sou <span className='bg-linear-to-r from-purple-700 via-blue-400 to-blue-800 bg-clip-text text-transparent'>
-                Thaylan
-            </span>
+        <p className='text-3xl md:text-4xl text-white mb-2'>Olá, me chamo</p>
+
+        <h1 className='text-5xl md:text-6xl lg:text-7xl font-bold mb-7 pb-2 bg-linear-to-r from-violet to-blue bg-clip-text text-transparent w-fit'>
+          Thaylan Fonseca
         </h1>
 
-        <p className='text-xl md:text-2xl text-slate-200 mb-8'>
-            Desenvolvedor Front End em formação, apaixonado pro criar experiencias visuais, interativas e responsivas na web.
+        <p className='text-lg md:text-xl text-white/80 leading-relaxed max-w-xl mb-10'>
+          Desenvolvedor Front-End Júnior, apaixonado por criar interfaces responsivas e interativas na web.
         </p>
 
-        <div className='flex gap-4 justify-center mb-12'>
-            <a href="#projetos" className='px-8 py-3 bg-linear-to-r from-purple-700 via-blue-400 to-blue-800 rounded-full font-bold hover:scale-105 transition-transform'>Ver Projetos</a>
-
-            <a href="#contato" className='px-8 py-3 border border-purple-500 rounded-full font-bold hover:bg-purple-500/10 transition-colors'>Contatos</a>
+        <div className='flex flex-wrap gap-5 mb-10'>
+          <a
+            href='#projetos'
+            className='px-7 py-3 rounded-full font-semibold bg-linear-to-r from-violet to-blue hover:scale-105 transition-transform'
+          >
+            Ver projetos
+          </a>
+          <a
+            href={curriculo}
+            download='CV_ThaylanFonseca.pdf'
+            className='inline-flex items-center gap-2 px-7 py-3 rounded-full font-semibold border border-purple hover:bg-purple/10 transition-colors'
+          >
+            <Download className='w-4 h-4' />
+            Baixar currículo
+          </a>
         </div>
 
-        <div className='flex gap-6 justify-center'>
-            <a href="https://github.com/thaylanbf1" target='_blank' rel='noopener noreferrer' className='hover:text-purple-400 transition-colors'>
-                <Github className='w-6 h-6'/>
+        <div className='flex gap-6'>
+          {socialLinks.map(({ href, label, icon }) => (
+            <a
+              key={label}
+              href={href}
+              aria-label={label}
+              title={label}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='text-white/70 hover:text-purple transition-colors'
+            >
+              {icon}
             </a>
-            <a  href="https://www.linkedin.com/in/thaylanbf1" target='_blank' rel='noopener noreferrer' className='hover:text-purple-400 transition-colors'>
-                <Linkedin className='w-6 h-6'/>
-            </a>
-            <a href="mailto:thaylanfonseca12@gmail.com" target='_blank' rel='noopener noreferrer' className='hover:text-purple-400 transition-colors'>
-                <Mail className='w-6 h-6'/>
-            </a>
+          ))}
         </div>
-
-        <div className='absolute bottom-9 left-1/2 -translate-x-1/2 animate-bounce'>
-            <ChevronDown className='w-8 h-8 text-purple-400'/>
-        </div>
-        </div>
+      </div>
     </section>
   )
 }

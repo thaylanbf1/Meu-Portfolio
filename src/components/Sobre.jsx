@@ -1,58 +1,63 @@
-import {Code, User, Briefcase} from 'lucide-react'
+import { aboutStack, education,paragraphs } from './data/data.js'
+
 
 const Sobre = () => {
   return (
-   <section id='sobre' className='min-h-screen flex items-center justify-center px-6 py-20 relative z-10'>
-    <div className='max-w-6xl mx-auto'>
-        <h2 className='text-5xl font-bold mb-12 text-center'>
-            <span className='bg-linear-to-r from-purple-700 to-blue-400 bg-clip-text text-transparent'>Sobre mim</span>
+    <section id='sobre' className='min-h-screen flex items-center px-6 md:px-16 py-24 relative z-10'>
+      <div className='max-w-7xl mx-auto w-full'>
+        <h2 className='text-4xl md:text-5xl font-bold mb-10 bg-linear-to-r from-violet to-blue bg-clip-text text-transparent w-fit'>
+          Sobre mim
         </h2>
-        
-       
-            <div className='space-y-6'>
-                <p className='text-base md:text-lg text-slate-300 leading-relaxed'>
-                     Formado como Técnico em Informática pelo Instituto Federal de Educação, Ciência e Tecnologia do Pará (IFPA), atualmente estou cursando Bacharelado em Engenharia de Software na Universidade do Estado do Pará (UEPA).
+
+        <div className='grid md:grid-cols-2 gap-16 md:gap-24'>
+          <div className='flex flex-col justify-between gap-12'>
+            <div className='space-y-5 max-w-xl'>
+              {paragraphs.map((text) => (
+                <p key={text} className='text-base md:text-lg text-white/80 leading-relaxed'>
+                  {text}
                 </p>
-                <p className='text-base md:text-lg text-slate-300 leading-relaxed'>
-                    Tenho uma paixão especial por desenvolvimento Web, onde posso combinar minhas habilidades técnicas com minha criatividade para criar interfaces de usuário atraentes e funcionais.
-                </p>
-                <p className='text-base md:text-lg text-slate-300 leading-relaxed'>
-                   Atualmente estudo React, Tailwind e tecnologias modernas de front-end, buscando sempre aprimorar minhas habilidades e me manter atualizado com as tendências do setor. Sempre em busca de novos desafios e oportunidades de aprendizado.
-                </p>
-                 <div className="flex gap-4 flex-wrap pt-2">
-              <span className="px-4 py-2 bg-purple-500/20 border border-purple-500/50 rounded-full text-sm">
-                Front-end
-              </span>
-              {/* <span className="px-4 py-2 bg-pink-500/20 border border-pink-500/50 rounded-full text-sm">
-                Back-end
-              </span>
-              <span className="px-4 py-2 bg-blue-500/20 border border-blue-500/50 rounded-full text-sm">
-                Full Stack
-              </span> */}
-            </div>
+              ))}
             </div>
 
-            <div className='relative pt-15'>
-                <div className='w-full rounded-2xl bg-linear-to-br from-purple-500/20 to-pink-500/20 backdrop-blur-sm border border-purple-500/30 p-6 md:p-8'>
-                <div className='space-y-6'>
-                    <div className='flex items-center gap-3'>
-                         <Code className="w-6 h-6 text-purple-400 shrink-0" />
-                         <span>Técnico em Informática (IFPA)</span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                  <Briefcase className="w-6 h-6 text-pink-400 shrink-0" />
-                  <span className="text-base md:text-lg">Engenharia de Software (UEPA)</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <User className="w-6 h-6 text-blue-400 shrink-0" />
-                  <span className="text-base md:text-lg">Dev Front End </span>
-                </div>
-                </div>
-                </div>
+            <div>
+              <h3 className='font-semibold mb-3'>Estudando e usando</h3>
+              <ul className='flex flex-wrap gap-2.5'>
+                {aboutStack.map((tech) => (
+                  <li key={tech} className='px-4 py-1.5 text-sm rounded-full bg-violet/20 border border-purple/50'>
+                    {tech}
+                  </li>
+                ))}
+              </ul>
             </div>
+          </div>
+
+          <div>
+            <h3 className='text-2xl md:text-3xl font-semibold mb-6'>Formação</h3>
+
+            <ol className='relative space-y-6 pl-9'>
+              <span
+                aria-hidden='true'
+                className='absolute left-[7px] top-4 bottom-4 w-0.5 rounded-full bg-linear-to-b from-violet to-blue'
+              />
+              {education.map(({ status, title, institution, year }) => (
+                <li key={title} className='relative'>
+                  <span
+                    aria-hidden='true'
+                    className='absolute -left-9 top-5 w-4 h-4 rounded-full bg-linear-to-br from-violet to-blue'
+                  />
+                  <div className='rounded-2xl bg-violet/10 border border-purple/30 px-6 py-5'>
+                    <p className='text-sm font-medium text-purple mb-1'>{status}</p>
+                    <p className='text-lg font-semibold mb-1'>{title}</p>
+                    <p className='text-white/70'>{institution}</p>
+                    <p className='text-sm text-white/70'>{year}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
-    
-   </section>
+      </div>
+    </section>
   )
 }
 

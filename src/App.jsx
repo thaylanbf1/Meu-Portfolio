@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Navigation from './components/Navigation.jsx'
-import AnimatedBackground from './components/AnimatedBackground.jsx'
 import Hero from './components/Hero.jsx'
 import Sobre from './components/Sobre.jsx'
+import Trajetoria from './components/Trajetoria.jsx'
 import ProjectSection from './components/Projeto/ProjectSection.jsx'
 import SkillSection from './components/Skills/SkillSection.jsx'
 import Contatos from './components/Contatos.jsx'
@@ -11,15 +11,6 @@ import { Toaster } from 'sonner'
 
 function App() {
   const [activeSection, setActiveSection] = useState('home')
-  const [mousePosition, setMousePosition] = useState({x: 0,  y: 0})
-
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      setMousePosition({x: e.clientX, y: e.clientY})
-    }
-    window.addEventListener('mousemove', handleMouseMove)
-    return() => window.removeEventListener('mousemove', handleMouseMove)
-  }, [])
 
   const scrollToSection = (id) => {
     const element = document.getElementById(id)
@@ -28,11 +19,11 @@ function App() {
   }
 
   return (
-    <div className='bg-[#210d38] text-white min-h-screen relative overflow-hidden'>
-      <AnimatedBackground mousePosition={mousePosition} />
+    <div className='bg-purple-dark text-white min-h-screen relative overflow-hidden'>
       <Navigation activeSection={activeSection} scrollToSection={scrollToSection} />
       <Hero/>
       <Sobre />
+      <Trajetoria />
       <ProjectSection username='thaylanbf1' />
       <SkillSection />
       <Contatos />

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 
 // Os repositórios são gerados no build (scripts/fetch-repos.mjs) em public/repos.json.
 // A promise fica no módulo para que todas as seções compartilhem uma única requisição.
@@ -24,6 +24,7 @@ const useGithubRepos = () => {
   const [repos, setRepos] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     let active = true
@@ -47,9 +48,16 @@ const useGithubRepos = () => {
     return () => {
       active = false
     }
+  }, [attempt])
+
+  // Refaz a requisição depois de um erro
+  const retry = useCallback(() => {
+    setLoading(true)
+    setError(null)
+    setAttempt((value) => value + 1)
   }, [])
 
-  return { repos, loading, error }
+  return { repos, loading, error, retry }
 }
 
 export default useGithubRepos
