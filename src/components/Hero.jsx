@@ -1,6 +1,7 @@
 import { Github, Linkedin, Mail, Download } from 'lucide-react'
 import thayImg from '../assets/thay.jpg'
 import curriculo from '../assets/CV_ThaylanFonseca.pdf'
+import Reveal from './ui/Reveal'
 
 const socialLinks = [
   { href: 'https://github.com/thaylanbf1', label: 'GitHub', icon: <Github className='w-6 h-6' /> },
@@ -27,17 +28,17 @@ const Hero = () => {
           <img src={thayImg} alt='Foto de Thaylan Fonseca' className='w-full h-full rounded-full object-cover' />
         </div>
 
-        <p className='text-3xl md:text-4xl text-white mb-2'>Olá, me chamo</p>
+        <Reveal as='p' className='text-3xl md:text-4xl text-white mb-2'>Olá, me chamo</Reveal>
 
-        <h1 className='text-5xl md:text-6xl lg:text-7xl font-bold mb-7 pb-2 bg-linear-to-r from-violet to-blue bg-clip-text text-transparent w-fit'>
+        <Reveal as='h1' delay={100} className='text-5xl md:text-6xl lg:text-7xl font-bold mb-7 pb-2 bg-linear-to-r from-violet to-blue bg-clip-text text-transparent w-fit'>
           Thaylan Fonseca
-        </h1>
+        </Reveal>
 
-        <p className='text-lg md:text-xl text-white/80 leading-relaxed max-w-xl mb-10'>
+        <Reveal as='p' delay={200} className='text-lg md:text-xl text-white/80 leading-relaxed max-w-xl mb-10'>
           Desenvolvedor Front-End Júnior, apaixonado por criar interfaces responsivas e interativas na web.
-        </p>
+        </Reveal>
 
-        <div className='flex flex-wrap gap-5 mb-10'>
+        <Reveal delay={300} className='flex flex-wrap gap-5 mb-10'>
           <a
             href='#projetos'
             className='px-7 py-3 rounded-full font-semibold bg-linear-to-r from-violet to-blue hover:scale-105 transition-transform'
@@ -52,9 +53,9 @@ const Hero = () => {
             <Download className='w-4 h-4' />
             Baixar currículo
           </a>
-        </div>
+        </Reveal>
 
-        <div className='flex gap-6'>
+        <Reveal delay={400} className='flex gap-6'>
           {socialLinks.map(({ href, label, icon }) => (
             <a
               key={label}
@@ -68,7 +69,7 @@ const Hero = () => {
               {icon}
             </a>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   )

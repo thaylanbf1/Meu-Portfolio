@@ -2,6 +2,7 @@ import { Loader } from "lucide-react"
 import ProjectCard from "./ProjectCard"
 import { useState, useMemo } from "react"
 import useGithubRepos from "../../hooks/useGithubRepos"
+import Reveal from "../ui/Reveal"
 
 const PAGE_SIZE = 6
 
@@ -54,12 +55,12 @@ const ProjectSection = ({username = 'thaylanbf1'}) => {
     <section id="projetos" className="min-h-screen py-24 px-6 md:px-16 relative z-10">
       <div className="max-w-7xl mx-auto w-full">
         {/* Título */}
-        <div className="mb-8">
+        <Reveal className="mb-8">
           <h2 className="text-4xl md:text-5xl font-bold mb-3 bg-linear-to-r from-violet to-blue bg-clip-text text-transparent w-fit">
             Projetos
           </h2>
           <p className="text-lg text-white/70">Explorando código e criando soluções.</p>
-        </div>
+        </Reveal>
 
         {/* Estado de carregamento */}
         {loading && (
@@ -121,8 +122,10 @@ const ProjectSection = ({username = 'thaylanbf1'}) => {
             {projects.length > 0 ? (
               <>
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-                  {projects.map((project) => (
-                    <ProjectCard key={project.id} project={project} />
+                  {projects.map((project, index) => (
+                    <Reveal key={project.id} delay={(index % 3) * 100} className="h-full">
+                      <ProjectCard project={project} />
+                    </Reveal>
                   ))}
                 </div>
                 {(visibleCount < filtered.length || visibleCount > PAGE_SIZE) && (

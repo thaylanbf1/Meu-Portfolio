@@ -1,4 +1,5 @@
-import { timeline, timelineTypes } from './data/data.js'
+import { timeline, timelineTypes } from "../data/data"
+import Reveal from "./ui/Reveal"
 
 const Trajetoria = () => {
   // Legenda mostra só os tipos que existem na trajetória
@@ -9,21 +10,23 @@ const Trajetoria = () => {
   return (
     <section id='trajetoria' className='px-6 md:px-16 py-24 relative z-10'>
       <div className='max-w-7xl mx-auto w-full'>
-        <h2 className='text-4xl md:text-5xl font-bold mb-3 bg-linear-to-r from-violet to-blue bg-clip-text text-transparent w-fit'>
-          Minha trajetória
-        </h2>
-        <p className='text-lg text-white/70 mb-6'>
-          Formação, eventos que organizei e experiências de trabalho.
-        </p>
+        <Reveal>
+          <h2 className='text-4xl md:text-5xl font-bold mb-3 bg-linear-to-r from-violet to-blue bg-clip-text text-transparent w-fit'>
+            Minha trajetória
+          </h2>
+          <p className='text-lg text-white/70 mb-6'>
+            Formação, eventos que organizei e experiências de trabalho.
+          </p>
+        </Reveal>
 
-        <ul className='flex flex-wrap gap-8 mb-8 text-sm'>
+        <Reveal as='ul' delay={100} className='flex flex-wrap gap-8 mb-8 text-sm'>
           {presentTypes.map((type) => (
             <li key={type} className='flex items-center gap-2'>
               <span className={`w-3 h-3 rounded-full ${timelineTypes[type].dot}`} />
               {timelineTypes[type].label}
             </li>
           ))}
-        </ul>
+        </Reveal>
 
         <div className='relative'>
           {/* Eixo: à esquerda no mobile, no centro no desktop */}
@@ -38,7 +41,9 @@ const Trajetoria = () => {
               const isLeft = index % 2 === 0
 
               return (
-                <li
+                <Reveal
+                  as='li'
+                  delay={100}
                   key={`${item.type}-${item.title}`}
                   className={`relative md:w-1/2 ${isLeft ? 'md:pr-9 md:mr-auto' : 'md:pl-9 md:ml-auto'}`}
                 >
@@ -61,7 +66,7 @@ const Trajetoria = () => {
                     <p className='text-sm text-white/70'>{item.institution}</p>
                     <p className='text-sm text-white/70'>{item.year}</p>
                   </div>
-                </li>
+                </Reveal>
               )
             })}
           </ol>
