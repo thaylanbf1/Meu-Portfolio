@@ -1,6 +1,21 @@
 {
-  "generatedAt": "2026-12-06T19:30:49.690Z",
+  "generatedAt": "2026-12-11T20:01:12.097Z",
   "repos": [
+    {
+      "id": 1487790256,
+      "name": "teca-kids",
+      "description": null,
+      "html_url": "https://github.com/thaylanbf1/teca-kids",
+      "language": "TypeScript",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 1,
+      "pushed_at": "2026-12-08T01:11:22Z",
+      "owner": {
+        "login": "thaylanbf1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
+      }
+    },
     {
       "id": 1469293651,
       "name": "thaylanbf1",
@@ -40,7 +55,7 @@
       "topics": [],
       "stargazers_count": 1,
       "forks_count": 0,
-      "pushed_at": "2026-12-05T22:36:08Z",
+      "pushed_at": "2026-12-10T16:04:43Z",
       "owner": {
         "login": "thaylanbf1",
         "avatar_url": "https://avatars.githubusercontent.com/u/196565378?v=4"
