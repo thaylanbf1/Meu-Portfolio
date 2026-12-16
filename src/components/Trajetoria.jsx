@@ -1,7 +1,9 @@
 import { timeline, timelineTypes } from "../data/data"
 import Reveal from "./ui/Reveal"
+import { useTranslation } from 'react-i18next'
 
 const Trajetoria = () => {
+  const { t } = useTranslation()
   // Legenda mostra só os tipos que existem na trajetória
   const presentTypes = Object.keys(timelineTypes).filter((type) =>
     timeline.some((item) => item.type === type)
@@ -12,10 +14,10 @@ const Trajetoria = () => {
       <div className='max-w-7xl mx-auto w-full'>
         <Reveal>
           <h2 className='text-4xl md:text-5xl font-bold mb-3 bg-linear-to-r from-violet to-blue bg-clip-text text-transparent w-fit'>
-            Minha trajetória
+            {t('timeline.title')}
           </h2>
           <p className='text-lg text-white/70 mb-6'>
-            Formação, eventos que organizei e experiências de trabalho.
+            {t('timeline.subtitle')}
           </p>
         </Reveal>
 
@@ -23,7 +25,7 @@ const Trajetoria = () => {
           {presentTypes.map((type) => (
             <li key={type} className='flex items-center gap-2'>
               <span className={`w-3 h-3 rounded-full ${timelineTypes[type].dot}`} />
-              {timelineTypes[type].label}
+              {t(`timeline.types.${type}`)}
             </li>
           ))}
         </Reveal>
@@ -44,7 +46,7 @@ const Trajetoria = () => {
                 <Reveal
                   as='li'
                   delay={100}
-                  key={`${item.type}-${item.title}`}
+                  key={item.id}
                   className={`relative md:w-1/2 ${isLeft ? 'md:pr-9 md:mr-auto' : 'md:pl-9 md:ml-auto'}`}
                 >
                   {/* Conector até o eixo (desktop) */}
@@ -60,10 +62,10 @@ const Trajetoria = () => {
 
                   <div className={`max-w-[500px] rounded-2xl bg-violet/10 border ${style.border} px-5 py-4 ${isLeft ? 'md:ml-auto' : ''}`}>
                     <p className={`text-sm font-medium mb-1 ${style.text}`}>
-                      {style.label} · {item.status}
+                      {t(`timeline.types.${item.type}`)} · {t(`${item.i18nKey}.status`)}
                     </p>
-                    <p className='text-lg font-semibold mb-0.5'>{item.title}</p>
-                    <p className='text-sm text-white/70'>{item.institution}</p>
+                    <p className='text-lg font-semibold mb-0.5'>{t(`${item.i18nKey}.title`)}</p>
+                    <p className='text-sm text-white/70'>{t(`${item.i18nKey}.institution`)}</p>
                     <p className='text-sm text-white/70'>{item.year}</p>
                   </div>
                 </Reveal>

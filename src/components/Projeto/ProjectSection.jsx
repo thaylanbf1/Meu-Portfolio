@@ -3,14 +3,15 @@ import ProjectCard from "./ProjectCard"
 import { useState, useMemo } from "react"
 import useGithubRepos from "../../hooks/useGithubRepos"
 import Reveal from "../ui/Reveal"
+import { useTranslation } from 'react-i18next'
 
 const PAGE_SIZE = 6
 
 const SORT_OPTIONS = {
-  stars: { label: "Mais estrelas", compare: (a, b) => b.stargazers_count - a.stargazers_count },
-  recent: { label: "Mais recentes", compare: (a, b) => new Date(b.pushed_at) - new Date(a.pushed_at) },
-  forks: { label: "Mais forks", compare: (a, b) => b.forks_count - a.forks_count },
-  name: { label: "Nome (A-Z)", compare: (a, b) => a.name.localeCompare(b.name) },
+  stars: { labelKey: "projects.sort.stars", compare: (a, b) => b.stargazers_count - a.stargazers_count },
+  recent: { labelKey: "projects.sort.recent", compare: (a, b) => new Date(b.pushed_at) - new Date(a.pushed_at) },
+  forks: { labelKey: "projects.sort.forks", compare: (a, b) => b.forks_count - a.forks_count },
+  name: { labelKey: "projects.sort.name", compare: (a, b) => a.name.localeCompare(b.name) },
 }
 
 const selectClass =
@@ -23,6 +24,7 @@ const secondaryButton =
   "px-6 py-2.5 rounded-full text-sm font-semibold bg-violet/20 border border-purple/50 hover:border-purple transition-colors"
 
 const ProjectSection = ({username = 'thaylanbf1'}) => {
+  const { t } = useTranslation()
   const { repos, loading, error, retry } = useGithubRepos(username)
   const [sortBy, setSortBy] = useState("stars")
   const [language, setLanguage] = useState("all")
@@ -57,9 +59,9 @@ const ProjectSection = ({username = 'thaylanbf1'}) => {
         {/* Título */}
         <Reveal className="mb-8">
           <h2 className="text-4xl md:text-5xl font-bold mb-3 bg-linear-to-r from-violet to-blue bg-clip-text text-transparent w-fit">
-            Projetos
+            {t('projects.title')}
           </h2>
-          <p className="text-lg text-white/70">Explorando código e criando soluções.</p>
+          <p className="text-lg text-white/70">{t('projects.subtitle')}</p>
         </Reveal>
 
         {/* Estado de carregamento */}
@@ -67,7 +69,7 @@ const ProjectSection = ({username = 'thaylanbf1'}) => {
           <div className="flex justify-center items-center min-h-96">
             <div className="text-center">
               <Loader className="w-12 h-12 text-purple animate-spin mx-auto mb-4" />
-              <p className="text-white/70 text-lg">Carregando projetos...</p>
+              <p className="text-white/70 text-lg">{t('projects.loading')}</p>
             </div>
           </div>
         )}
@@ -76,19 +78,19 @@ const ProjectSection = ({username = 'thaylanbf1'}) => {
         {!loading && error && (
           <div className="flex justify-center py-16">
             <div className="max-w-xl w-full rounded-2xl bg-violet/10 border border-purple/30 p-8 text-center">
-              <h3 className="text-xl md:text-2xl font-semibold mb-3">Não foi possível carregar os projetos</h3>
+              <h3 className="text-xl md:text-2xl font-semibold mb-3">{t('projects.error.title')}</h3>
               <p className="text-white/70 mb-6">
-                Tente novamente em alguns minutos ou veja os repositórios direto no GitHub.
+                {t('projects.error.description')}
               </p>
               <div className="flex flex-wrap justify-center gap-3">
-                <button onClick={retry} className={primaryButton}>Tentar novamente</button>
+                <button onClick={retry} className={primaryButton}>{t('projects.error.retry')}</button>
                 <a
                   href={`https://github.com/${username}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={secondaryButton}
                 >
-                  Abrir GitHub
+                  {t('projects.error.openGithub')}
                 </a>
               </div>
             </div>
@@ -101,16 +103,16 @@ const ProjectSection = ({username = 'thaylanbf1'}) => {
             {repos.length > 0 && (
               <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
                 <p className="text-white/70 text-sm">
-                  Mostrando {projects.length} de {filtered.length} projetos
+                  {t('projects.showing', { shown: projects.length, count: filtered.length })}
                 </p>
                 <div className="flex flex-wrap gap-3">
-                  <select value={sortBy} onChange={handleSortChange} className={selectClass} aria-label="Ordenar por">
-                    {Object.entries(SORT_OPTIONS).map(([value, { label }]) => (
-                      <option key={value} value={value} className="bg-purple-dark">{label}</option>
+                  <select value={sortBy} onChange={handleSortChange} className={selectClass} aria-label={t('projects.sort.label')}>
+                    {Object.entries(SORT_OPTIONS).map(([value, { labelKey }]) => (
+                      <option key={value} value={value} className="bg-purple-dark">{t(labelKey)}</option>
                     ))}
                   </select>
-                  <select value={language} onChange={handleLanguageChange} className={selectClass} aria-label="Filtrar por linguagem">
-                    <option value="all" className="bg-purple-dark">Todas as linguagens</option>
+                  <select value={language} onChange={handleLanguageChange} className={selectClass} aria-label={t('projects.filter.label')}>
+                    <option value="all" className="bg-purple-dark">{t('projects.filter.all')}</option>
                     {languages.map((lang) => (
                       <option key={lang} value={lang} className="bg-purple-dark">{lang}</option>
                     ))}
@@ -135,7 +137,7 @@ const ProjectSection = ({username = 'thaylanbf1'}) => {
                         onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
                         className={primaryButton}
                       >
-                        Mostrar mais ({filtered.length - visibleCount} restantes)
+                        {t('projects.showMore', { count: filtered.length - visibleCount })}
                       </button>
                     )}
                     {visibleCount > PAGE_SIZE && (
@@ -143,7 +145,7 @@ const ProjectSection = ({username = 'thaylanbf1'}) => {
                         onClick={() => setVisibleCount(PAGE_SIZE)}
                         className={secondaryButton}
                       >
-                        Mostrar menos
+                        {t('projects.showLess')}
                       </button>
                     )}
                   </div>
@@ -152,7 +154,7 @@ const ProjectSection = ({username = 'thaylanbf1'}) => {
             ) : (
               <div className="text-center py-16">
                 <p className="text-white/70 text-lg">
-                  Nenhum projeto encontrado
+                  {t('projects.empty')}
                 </p>
               </div>
             )}

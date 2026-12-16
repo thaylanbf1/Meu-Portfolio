@@ -1,0 +1,188 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "Sobre",
+    "timeline": "Trajetória",
+    "projects": "Projetos",
+    "skills": "Skills",
+    "contact": "Contato",
+    "openMenu": "Abrir menu"
+  },
+  "language": {
+    "label": "Selecionar idioma",
+    "pt": "Português",
+    "en": "Inglês"
+  },
+  "hero": {
+    "greeting": "Olá, me chamo",
+    "description": "Desenvolvedor Front-End Júnior, apaixonado por criar interfaces responsivas e interativas na web.",
+    "viewProjects": "Ver projetos",
+    "downloadCv": "Baixar currículo",
+    "photoAlt": "Foto de Thaylan Fonseca",
+    "email": "E-mail"
+  },
+  "about": {
+    "title": "Sobre mim",
+    "paragraphs": {
+      "intro": "Sou Técnico em Informática pelo IFPA e curso Bacharelado em Engenharia de Software na UEPA.",
+      "web": "Gosto de desenvolvimento web porque une habilidade técnica e criatividade para criar interfaces atraentes e funcionais.",
+      "goal": "Hoje estudo React, Tailwind e tecnologias modernas de front-end, e busco uma oportunidade para continuar aprendendo na prática."
+    },
+    "stackTitle": "Estudando e usando",
+    "educationTitle": "Formação"
+  },
+  "education": {
+    "tecnico": {
+      "status": "Concluído",
+      "title": "Técnico em Informática",
+      "institution": "Instituto Federal do Pará (IFPA)"
+    },
+    "bacharelado": {
+      "status": "Em andamento",
+      "title": "Bacharelado em Engenharia de Software",
+      "institution": "Universidade do Estado do Pará (UEPA)"
+    }
+  },
+  "timeline": {
+    "title": "Minha trajetória",
+    "subtitle": "Formação, eventos que organizei e experiências de trabalho.",
+    "types": {
+      "formacao": "Formação",
+      "evento": "Evento",
+      "trabalho": "Trabalho"
+    },
+    "items": {
+      "petize": {
+        "status": "Concluído",
+        "title": "Estagiário Front End React",
+        "institution": "Petize",
+        "description": "Desenvolvimento de interfaces web utilizando React, construção de telas, correção de funcionalidades e integração com APIs REST. Atuação em plataformas voltadas à criação e gestão de notas fiscais, colaborando na implementação de funcionalidades e integração entre Front End e Back End."
+      },
+      "awsCoreTeam": {
+        "status": "Participante",
+        "title": "Core Team — AWS Student Builder Group",
+        "institution": "Universidade do Estado do Pará (UEPA)",
+        "description": "Colaboração no planejamento, organização e divulgação de eventos e atividades voltadas à computação em nuvem, inteligência artificial e tecnologias AWS. Produção de materiais de divulgação, criação de QR Codes e organização de conteúdos para os participantes."
+      },
+      "awsMeetup": {
+        "status": "Organização",
+        "title": "Meetup — AWS & Inteligência Artificial",
+        "institution": "AWS Student Builder Group UEPA",
+        "description": "Colaboração na organização de meetup sobre Inteligência Artificial e Machine Learning na AWS, com conteúdos relacionados ao Amazon Bedrock, SageMaker e aplicações de IA."
+      },
+      "cloudCtf": {
+        "status": "Organização",
+        "title": "1º Capture The Flag em Cloud Computing",
+        "institution": "AWS Student Builder Group UEPA",
+        "description": "Colaboração na organização e divulgação de evento acadêmico com desafios práticos de computação em nuvem, envolvendo serviços AWS, segurança, armazenamento e gerenciamento de permissões."
+      },
+      "awsCertification": {
+        "status": "Concluído",
+        "title": "AWS Certified Cloud Practitioner",
+        "institution": "Amazon Web Services (AWS)",
+        "description": "Certificação fundamental em computação em nuvem, abrangendo conceitos de infraestrutura, serviços AWS, segurança, arquitetura e modelos de precificação."
+      },
+      "sigra": {
+        "status": "Desenvolvimento",
+        "title": "SIGRA — Sistema Integrado de Gestão de Reservas Acadêmicas",
+        "institution": "Projeto acadêmico — UEPA",
+        "description": "Desenvolvimento de interfaces para um sistema de gerenciamento de reservas de ambientes acadêmicos, utilizando React e Vite, com integração ao Back-End desenvolvido em FastAPI."
+      },
+      "searchDevs": {
+        "status": "Concluído",
+        "title": "Search Devs",
+        "institution": "Projeto pessoal",
+        "description": "Desenvolvimento de aplicação web para pesquisa de desenvolvedores utilizando a API do GitHub, com filtros, ordenação, carregamento progressivo e gerenciamento de dados no Front End."
+      }
+    }
+  },
+  "projects": {
+    "title": "Projetos",
+    "subtitle": "Explorando código e criando soluções.",
+    "loading": "Carregando projetos...",
+    "error": {
+      "title": "Não foi possível carregar os projetos",
+      "description": "Tente novamente em alguns minutos ou veja os repositórios direto no GitHub.",
+      "retry": "Tentar novamente",
+      "openGithub": "Abrir GitHub"
+    },
+    "showing_one": "Mostrando {{shown}} de {{count}} projeto",
+    "showing_other": "Mostrando {{shown}} de {{count}} projetos",
+    "sort": {
+      "label": "Ordenar por",
+      "stars": "Mais estrelas",
+      "recent": "Mais recentes",
+      "forks": "Mais forks",
+      "name": "Nome (A-Z)"
+    },
+    "filter": {
+      "label": "Filtrar por linguagem",
+      "all": "Todas as linguagens"
+    },
+    "showMore_one": "Mostrar mais ({{count}} restante)",
+    "showMore_other": "Mostrar mais ({{count}} restantes)",
+    "showLess": "Mostrar menos",
+    "empty": "Nenhum projeto encontrado",
+    "card": {
+      "previewAlt": "Prévia do repositório {{name}}",
+      "noDescription": "Sem descrição disponível",
+      "viewOnGithub": "Ver no GitHub",
+      "stars": "Estrelas",
+      "forks": "Forks"
+    }
+  },
+  "skills": {
+    "title": "Habilidades",
+    "subtitle": "Tecnologias que domino e utilizo em projetos",
+    "descriptions": {
+      "react": "Componentes e hooks",
+      "typescript": "Type safety",
+      "javascript": "ES6+",
+      "tailwindcss": "Estilização",
+      "html": "Semântico",
+      "css": "Animações",
+      "git": "Versionamento",
+      "generic": "Linguagem usada nos projetos"
+    },
+    "projectCount_one": "{{count}} projeto",
+    "projectCount_other": "{{count}} projetos",
+    "footnote": "Sempre aprendendo e evoluindo com as tecnologias mais modernas para criar experiências incríveis"
+  },
+  "contact": {
+    "title": "Vamos conversar?",
+    "subtitle": "Estou aberto a oportunidades de estágio e vaga júnior, projetos e novas ideias.",
+    "channels": {
+      "email": "E-mail",
+      "linkedin": "LinkedIn",
+      "linkedinValue": "Ver meu perfil",
+      "github": "GitHub"
+    },
+    "form": {
+      "fields": {
+        "from_name": { "label": "Nome", "placeholder": "Seu nome" },
+        "from_email": { "label": "E-mail", "placeholder": "voce@exemplo.com" },
+        "subject": { "label": "Assunto", "placeholder": "Assunto da mensagem" },
+        "message": { "label": "Mensagem", "placeholder": "Escreva sua mensagem" }
+      },
+      "submit": "Enviar mensagem",
+      "sending": "Enviando..."
+    },
+    "validation": {
+      "required": "Preencha o campo {{field}}.",
+      "maxLength": "{{field}} pode ter no máximo {{max}} caracteres.",
+      "invalidEmail": "Informe um e-mail válido.",
+      "messageRequired": "Escreva uma mensagem.",
+      "messageMaxLength": "A mensagem pode ter no máximo {{max}} caracteres."
+    },
+    "toast": {
+      "success": "Mensagem enviada! Responderei em breve.",
+      "cooldown": "Aguarde {{seconds}}s para enviar outra mensagem.",
+      "unavailable": "Envio indisponível no momento. Use o e-mail ao lado.",
+      "captcha": "Marque a caixa \"Não sou um robô\" antes de enviar.",
+      "error": "Não foi possível enviar. Tente novamente ou use o e-mail ao lado."
+    }
+  },
+  "footer": {
+    "rights": "Todos os direitos reservados."
+  }
+}

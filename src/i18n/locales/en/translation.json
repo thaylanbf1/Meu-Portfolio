@@ -1,0 +1,188 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "timeline": "Journey",
+    "projects": "Projects",
+    "skills": "Skills",
+    "contact": "Contact",
+    "openMenu": "Open menu"
+  },
+  "language": {
+    "label": "Select language",
+    "pt": "Portuguese",
+    "en": "English"
+  },
+  "hero": {
+    "greeting": "Hi, my name is",
+    "description": "Junior Front-End Developer, passionate about building responsive and interactive web interfaces.",
+    "viewProjects": "View projects",
+    "downloadCv": "Download résumé",
+    "photoAlt": "Photo of Thaylan Fonseca",
+    "email": "Email"
+  },
+  "about": {
+    "title": "About me",
+    "paragraphs": {
+      "intro": "I'm a Computer Technician from IFPA and I'm currently pursuing a Bachelor's degree in Software Engineering at UEPA.",
+      "web": "I enjoy web development because it combines technical skill and creativity to build attractive, functional interfaces.",
+      "goal": "I'm currently studying React, Tailwind and modern front-end technologies, and I'm looking for an opportunity to keep learning through hands-on work."
+    },
+    "stackTitle": "Learning and using",
+    "educationTitle": "Education"
+  },
+  "education": {
+    "tecnico": {
+      "status": "Completed",
+      "title": "Computer Technician",
+      "institution": "Federal Institute of Pará (IFPA)"
+    },
+    "bacharelado": {
+      "status": "In progress",
+      "title": "Bachelor's Degree in Software Engineering",
+      "institution": "Pará State University (UEPA)"
+    }
+  },
+  "timeline": {
+    "title": "My journey",
+    "subtitle": "Education, events I helped organize and work experience.",
+    "types": {
+      "formacao": "Education",
+      "evento": "Event",
+      "trabalho": "Work"
+    },
+    "items": {
+      "petize": {
+        "status": "Completed",
+        "title": "Front-End React Intern",
+        "institution": "Petize",
+        "description": "Developed web interfaces with React, built screens, fixed features and integrated REST APIs. Worked on platforms for creating and managing invoices, contributing to feature implementation and Front-End/Back-End integration."
+      },
+      "awsCoreTeam": {
+        "status": "Member",
+        "title": "Core Team — AWS Student Builder Group",
+        "institution": "Pará State University (UEPA)",
+        "description": "Helped plan, organize and promote events and activities on cloud computing, artificial intelligence and AWS technologies. Produced promotional materials, created QR codes and organized content for participants."
+      },
+      "awsMeetup": {
+        "status": "Organizer",
+        "title": "Meetup — AWS & Artificial Intelligence",
+        "institution": "AWS Student Builder Group UEPA",
+        "description": "Helped organize a meetup on Artificial Intelligence and Machine Learning on AWS, covering Amazon Bedrock, SageMaker and AI applications."
+      },
+      "cloudCtf": {
+        "status": "Organizer",
+        "title": "1st Cloud Computing Capture The Flag",
+        "institution": "AWS Student Builder Group UEPA",
+        "description": "Helped organize and promote an academic event with hands-on cloud computing challenges involving AWS services, security, storage and permission management."
+      },
+      "awsCertification": {
+        "status": "Completed",
+        "title": "AWS Certified Cloud Practitioner",
+        "institution": "Amazon Web Services (AWS)",
+        "description": "Foundational cloud computing certification covering infrastructure concepts, AWS services, security, architecture and pricing models."
+      },
+      "sigra": {
+        "status": "In development",
+        "title": "SIGRA — Integrated Academic Booking Management System",
+        "institution": "Academic project — UEPA",
+        "description": "Developing the interfaces for a system that manages bookings of academic spaces, using React and Vite, integrated with a Back-End built in FastAPI."
+      },
+      "searchDevs": {
+        "status": "Completed",
+        "title": "Search Devs",
+        "institution": "Personal project",
+        "description": "Developed a web application to search for developers using the GitHub API, with filters, sorting, progressive loading and Front-End data management."
+      }
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "Exploring code and building solutions.",
+    "loading": "Loading projects...",
+    "error": {
+      "title": "Couldn't load the projects",
+      "description": "Try again in a few minutes or browse the repositories directly on GitHub.",
+      "retry": "Try again",
+      "openGithub": "Open GitHub"
+    },
+    "showing_one": "Showing {{shown}} of {{count}} project",
+    "showing_other": "Showing {{shown}} of {{count}} projects",
+    "sort": {
+      "label": "Sort by",
+      "stars": "Most stars",
+      "recent": "Most recent",
+      "forks": "Most forks",
+      "name": "Name (A-Z)"
+    },
+    "filter": {
+      "label": "Filter by language",
+      "all": "All languages"
+    },
+    "showMore_one": "Show more ({{count}} remaining)",
+    "showMore_other": "Show more ({{count}} remaining)",
+    "showLess": "Show less",
+    "empty": "No projects found",
+    "card": {
+      "previewAlt": "Preview of the {{name}} repository",
+      "noDescription": "No description available",
+      "viewOnGithub": "View on GitHub",
+      "stars": "Stars",
+      "forks": "Forks"
+    }
+  },
+  "skills": {
+    "title": "Skills",
+    "subtitle": "Technologies I know and use in my projects",
+    "descriptions": {
+      "react": "Components and hooks",
+      "typescript": "Type safety",
+      "javascript": "ES6+",
+      "tailwindcss": "Styling",
+      "html": "Semantic markup",
+      "css": "Animations",
+      "git": "Version control",
+      "generic": "Language used in my projects"
+    },
+    "projectCount_one": "{{count}} project",
+    "projectCount_other": "{{count}} projects",
+    "footnote": "Always learning and growing with the most modern technologies to create amazing experiences"
+  },
+  "contact": {
+    "title": "Let's talk?",
+    "subtitle": "I'm open to internships and junior roles, projects and new ideas.",
+    "channels": {
+      "email": "Email",
+      "linkedin": "LinkedIn",
+      "linkedinValue": "View my profile",
+      "github": "GitHub"
+    },
+    "form": {
+      "fields": {
+        "from_name": { "label": "Name", "placeholder": "Your name" },
+        "from_email": { "label": "Email", "placeholder": "you@example.com" },
+        "subject": { "label": "Subject", "placeholder": "Message subject" },
+        "message": { "label": "Message", "placeholder": "Write your message" }
+      },
+      "submit": "Send message",
+      "sending": "Sending..."
+    },
+    "validation": {
+      "required": "Please fill in the {{field}} field.",
+      "maxLength": "{{field}} can have at most {{max}} characters.",
+      "invalidEmail": "Please enter a valid email address.",
+      "messageRequired": "Please write a message.",
+      "messageMaxLength": "The message can have at most {{max}} characters."
+    },
+    "toast": {
+      "success": "Message sent! I'll get back to you soon.",
+      "cooldown": "Wait {{seconds}}s before sending another message.",
+      "unavailable": "Sending is unavailable right now. Please use the email address shown.",
+      "captcha": "Check the \"I'm not a robot\" box before sending.",
+      "error": "Couldn't send your message. Try again or use the email address shown."
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  }
+}
